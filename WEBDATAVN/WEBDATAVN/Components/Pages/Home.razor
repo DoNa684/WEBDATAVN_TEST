@@ -1,0 +1,39 @@
+﻿@page "/"
+@layout SiteLayout
+@using Microsoft.EntityFrameworkCore
+@using WEBDATAVN.Data
+@inject AppDbContext Db
+
+@if (published is null)
+{
+    <PageTitle>Data Việt</PageTitle>
+    <div class="dv-site">
+        <div class="dv-wrap dv-section">
+            <h1>Trang web đang được xây dựng</h1>
+            <p class="dv-text">Vui lòng quay lại sau.</p>
+        </div>
+    </div>
+}
+else
+{
+    <PageTitle>@published.Title</PageTitle>
+    <HeadContent>
+        <meta name="description" content="@published.Description" />
+        <style>@((MarkupString)published.Css.Replace("</", "<\\/"))</style>
+    </HeadContent>
+    @((MarkupString)published.Html)
+}
+
+@code {
+    private PublishedPage? published;
+
+    // Hiển thị bản xuất bản mới nhất. Bản nháp trong /admin không ảnh hưởng tới trang này.
+    protected override async Task OnInitializedAsync() =>
+        published = await Db.SitePageVersions
+            .Where(v => v.Page.Slug == SitePage.HomeSlug)
+            .OrderByDescending(v => v.Id)
+            .Select(v => new PublishedPage(v.Title, v.Description, v.Html, v.Css))
+            .FirstOrDefaultAsync();
+
+    private record PublishedPage(string Title, string Description, string Html, string Css);
+}

@@ -1,0 +1,71 @@
+﻿@page "/admin"
+
+<PageTitle>Thiết kế trang chủ</PageTitle>
+
+<HeadContent>
+    <link rel="stylesheet" href="@Assets["lib/grapesjs/grapes.min.css"]" />
+    <link rel="stylesheet" href="@Assets["designer/designer.css"]" />
+</HeadContent>
+
+<div class="designer" id="designer" data-site-css="@Assets["site.css"]" data-site-js="@Assets["site.js"]">
+    <AntiforgeryToken />
+
+    <div class="designer-bar">
+        <h1 class="designer-title">Thiết kế trang chủ</h1>
+        <div class="designer-group" role="group" aria-label="Cỡ màn hình">
+            <button type="button" class="designer-tool is-on" data-device="desktop" aria-pressed="true">Máy tính</button>
+            <button type="button" class="designer-tool" data-device="tablet" aria-pressed="false">Máy tính bảng</button>
+            <button type="button" class="designer-tool" data-device="mobilePortrait" aria-pressed="false">Điện thoại</button>
+        </div>
+        <div class="designer-group">
+            <button type="button" class="designer-tool" data-command="core:undo" title="Ctrl+Z">Hoàn tác</button>
+            <button type="button" class="designer-tool" data-command="core:redo" title="Ctrl+Shift+Z">Làm lại</button>
+        </div>
+        <span class="designer-status" id="designer-status" role="status">Đang tải…</span>
+        <button type="button" class="designer-button" id="designer-history">Bản đã xuất bản</button>
+        <button type="button" class="designer-button" id="designer-preview">Xem thử</button>
+        <button type="button" class="designer-button" id="designer-save" title="Ctrl+S" disabled>Lưu nháp</button>
+        <button type="button" class="designer-button designer-button-main" id="designer-publish" disabled>Xuất bản</button>
+    </div>
+
+    <aside class="designer-side" aria-label="Thành phần và cấu trúc trang">
+        <div class="designer-tabs">
+            <button type="button" class="is-on" data-panel="designer-blocks" aria-pressed="true">Thành phần</button>
+            <button type="button" data-panel="designer-layers" aria-pressed="false">Cấu trúc</button>
+            <button type="button" data-panel="designer-page" aria-pressed="false">Trang</button>
+        </div>
+        <div class="designer-panel" id="designer-blocks"></div>
+        <div class="designer-panel" id="designer-layers" hidden></div>
+        <div class="designer-panel designer-form" id="designer-page" hidden>
+            <label>Tiêu đề trang
+                <input id="designer-page-title" maxlength="200" />
+            </label>
+            <label>Mô tả ngắn (hiện trên Google)
+                <textarea id="designer-page-description" maxlength="500" rows="4"></textarea>
+            </label>
+            <button type="button" class="designer-button" id="designer-theme">Đổi màu thương hiệu</button>
+            <button type="button" class="designer-button" id="designer-template">Nạp lại trang mẫu</button>
+        </div>
+    </aside>
+
+    <div class="designer-canvas" id="designer-canvas"></div>
+
+    <aside class="designer-side" aria-label="Chỉnh thành phần đang chọn">
+        <div class="designer-tabs">
+            <button type="button" class="is-on" data-panel="designer-traits" aria-pressed="true">Thiết lập</button>
+            <button type="button" data-panel="designer-styles" aria-pressed="false">Kiểu dáng</button>
+        </div>
+        <div class="designer-panel" id="designer-traits"></div>
+        <div class="designer-panel" id="designer-styles" hidden></div>
+    </aside>
+
+    <dialog class="designer-dialog" id="designer-versions" aria-labelledby="designer-versions-title">
+        <h2 id="designer-versions-title">Bản đã xuất bản</h2>
+        <p>Trang chủ đang hiển thị bản trên cùng. Chọn một bản để mở lại trong khung thiết kế, sau đó bấm Xuất bản nếu muốn dùng.</p>
+        <ul id="designer-version-list"></ul>
+        <form method="dialog"><button class="designer-button">Đóng</button></form>
+    </dialog>
+</div>
+
+<script src="@Assets["lib/grapesjs/grapes.min.js"]"></script>
+<script type="module" src="@Assets["designer/designer.js"]"></script>

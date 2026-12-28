@@ -1,0 +1,10 @@
+/* Chỉ nạp trong khung kéo thả, không có trên trang công khai. */
+
+/* Popup và câu hỏi được mở sẵn để sửa được nội dung bên trong. */
+.dv-popup { display: block; position: relative; margin: 48px auto 24px; outline: 2px dashed #7aa7e8; outline-offset: 6px; }
+.dv-popup::before { content: 'Popup: chỉ hiện khi khách bấm nút có liên kết tới nó'; position: absolute; top: -34px; left: 0; font-size: 13px; color: #516680; }
+details:not([open])::details-content { display: block; content-visibility: visible; }
+
+/* Ô trống cần có chiều cao để thả thành phần vào. */
+:is(.dv-wrap, .dv-stack, .dv-row, .dv-cols, .dv-card, .dv-section, .dv-actions, .dv-popup-in, .dv-form, .dv-tab-panel.is-on):empty { min-height: 70px; min-width: 70px; outline: 1px dashed #aac8ed; outline-offset: -4px; }
+.dv-spacer { background: repeating-linear-gradient(45deg, #e9f3ff 0 8px, transparent 8px 16px); }

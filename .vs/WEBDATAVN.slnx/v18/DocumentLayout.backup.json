@@ -1,0 +1,68 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Project\\Dataviet\\WEBDATAVN\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8DA37E53-61C4-6A4D-89DB-58216159D2CB}|WEBDATAVN\\WEBDATAVN\\WEBDATAVN.csproj|d:\\project\\dataviet\\webdatavn\\webdatavn\\webdatavn\\wwwroot\\designer\\designer.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8DA37E53-61C4-6A4D-89DB-58216159D2CB}|WEBDATAVN\\WEBDATAVN\\WEBDATAVN.csproj|solutionrelative:webdatavn\\webdatavn\\wwwroot\\designer\\designer.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8DA37E53-61C4-6A4D-89DB-58216159D2CB}|WEBDATAVN\\WEBDATAVN\\WEBDATAVN.csproj|d:\\project\\dataviet\\webdatavn\\webdatavn\\webdatavn\\components\\admin\\designer.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8DA37E53-61C4-6A4D-89DB-58216159D2CB}|WEBDATAVN\\WEBDATAVN\\WEBDATAVN.csproj|solutionrelative:webdatavn\\webdatavn\\components\\admin\\designer.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "designer.js",
+              "DocumentMoniker": "D:\\Project\\Dataviet\\WEBDATAVN\\WEBDATAVN\\WEBDATAVN\\wwwroot\\designer\\designer.js",
+              "RelativeDocumentMoniker": "WEBDATAVN\\WEBDATAVN\\wwwroot\\designer\\designer.js",
+              "ToolTip": "D:\\Project\\Dataviet\\WEBDATAVN\\WEBDATAVN\\WEBDATAVN\\wwwroot\\designer\\designer.js",
+              "RelativeToolTip": "WEBDATAVN\\WEBDATAVN\\wwwroot\\designer\\designer.js",
+              "ViewState": "AgIAAHgAAAAAAAAAAAAAAIUAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-28T04:07:12.484Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Designer.razor",
+              "DocumentMoniker": "D:\\Project\\Dataviet\\WEBDATAVN\\WEBDATAVN\\WEBDATAVN\\Components\\Admin\\Designer.razor",
+              "RelativeDocumentMoniker": "WEBDATAVN\\WEBDATAVN\\Components\\Admin\\Designer.razor",
+              "ToolTip": "D:\\Project\\Dataviet\\WEBDATAVN\\WEBDATAVN\\WEBDATAVN\\Components\\Admin\\Designer.razor",
+              "RelativeToolTip": "WEBDATAVN\\WEBDATAVN\\Components\\Admin\\Designer.razor",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAADoAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-28T03:45:06.257Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="WEBDATAVN/WEBDATAVN.Client/WEBDATAVN.Client.csproj" />
+  <Project Path="WEBDATAVN/WEBDATAVN/WEBDATAVN.csproj" />
+</Solution>

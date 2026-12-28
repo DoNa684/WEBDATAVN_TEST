@@ -1,0 +1,33 @@
+﻿@inherits LayoutComponentBase
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Identity
+@using WEBDATAVN.Data
+@inject SignInManager<AdminUser> SignInManager
+@inject NavigationManager Navigation
+
+<AuthorizeView>
+    <header class="navbar navbar-dark bg-dark px-4" data-enhance-nav="false">
+        <nav class="d-flex align-items-center gap-4">
+            <a class="navbar-brand m-0" href="admin">Quản trị</a>
+            <a class="link-light" href="admin/khach-dang-ky">Khách đăng ký</a>
+            <a class="link-light" href="admin/doi-mat-khau">Đổi mật khẩu</a>
+            <a class="link-light" href="" target="_blank">Xem trang web</a>
+        </nav>
+        <form method="post" @formname="logout" @onsubmit="LogoutAsync">
+            <AntiforgeryToken />
+            <button type="submit" class="btn btn-sm btn-outline-light">Đăng xuất</button>
+        </form>
+    </header>
+</AuthorizeView>
+
+<main class="container py-4">
+    @Body
+</main>
+
+@code {
+    private async Task LogoutAsync()
+    {
+        await SignInManager.SignOutAsync();
+        Navigation.NavigateTo("admin/login");
+    }
+}

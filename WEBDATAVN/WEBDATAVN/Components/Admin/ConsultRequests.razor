@@ -1,0 +1,104 @@
+@page "/admin/khach-dang-ky"
+@using Microsoft.EntityFrameworkCore
+@using WEBDATAVN.Data
+@inject AppDbContext Db
+@inject NavigationManager Navigation
+
+<PageTitle>Khách đăng ký tư vấn</PageTitle>
+
+<h1 class="h3 mb-3">Khách đăng ký tư vấn</h1>
+
+@if (total == 0)
+{
+    <p>Chưa có khách nào đăng ký. Khi khách gửi biểu mẫu trên trang chủ, thông tin sẽ hiện ở đây.</p>
+}
+else
+{
+    <p>Tổng cộng @total lượt đăng ký, mới nhất ở trên cùng.</p>
+
+    <form method="post" @formname="delete" @onsubmit="DeleteAsync">
+        <AntiforgeryToken />
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Thời gian</th>
+                        <th scope="col" style="min-width: 9rem">Họ và tên</th>
+                        <th scope="col">Số điện thoại</th>
+                        <th scope="col" style="min-width: 14rem">Thông tin khác</th>
+                        <th scope="col"><span class="visually-hidden">Xóa</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var request in requests)
+                    {
+                        <tr>
+                            <td class="text-nowrap">@request.CreatedAt.Add(VietnamOffset).ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="text-break">@request.FullName</td>
+                            <td class="text-nowrap"><a href="tel:@request.Phone">@request.Phone</a></td>
+                            <td class="text-break">
+                                @foreach (var answer in request.Answers)
+                                {
+                                    <div><span class="text-secondary">@answer.Label:</span> <span style="white-space: pre-line">@answer.Value</span></div>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <button type="submit" name="DeleteId" value="@request.Id" class="btn btn-sm btn-outline-danger"
+                                        aria-label="Xóa @request.FullName"
+                                        onclick="return confirm('Xóa hẳn thông tin của khách này? Không lấy lại được.')">Xóa</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </form>
+
+    @if (pageCount > 1)
+    {
+        <nav class="d-flex align-items-center gap-3" aria-label="Phân trang">
+            @if (currentPage > 1)
+            {
+                <a href="@PageUrl(currentPage - 1)">← Mới hơn</a>
+            }
+            <span>Trang @currentPage/@pageCount</span>
+            @if (currentPage < pageCount)
+            {
+                <a href="@PageUrl(currentPage + 1)">Cũ hơn →</a>
+            }
+        </nav>
+    }
+}
+
+@code {
+    private const int PageSize = 50;
+    private static readonly TimeSpan VietnamOffset = TimeSpan.FromHours(7);
+
+    private List<ConsultRequest> requests = [];
+    private int total;
+    private int currentPage;
+    private int pageCount;
+
+    [SupplyParameterFromQuery(Name = "trang")] private int? RequestedPage { get; set; }
+    [SupplyParameterFromForm(FormName = "delete")] private int DeleteId { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        total = await Db.ConsultRequests.CountAsync();
+        pageCount = Math.Max(1, (total + PageSize - 1) / PageSize);
+        currentPage = Math.Clamp(RequestedPage ?? 1, 1, pageCount);
+        requests = await Db.ConsultRequests.AsNoTracking()
+            .OrderByDescending(r => r.Id)
+            .Skip((currentPage - 1) * PageSize)
+            .Take(PageSize)
+            .ToListAsync();
+    }
+
+    private async Task DeleteAsync()
+    {
+        await Db.ConsultRequests.Where(r => r.Id == DeleteId).ExecuteDeleteAsync();
+        Navigation.NavigateTo(PageUrl(currentPage));
+    }
+
+    private static string PageUrl(int number) => $"admin/khach-dang-ky?trang={number}";
+}

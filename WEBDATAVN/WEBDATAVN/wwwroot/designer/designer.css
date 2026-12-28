@@ -1,0 +1,111 @@
+/* Khung trang thiết kế /admin. Màu và bo góc theo Material Design 3. */
+
+.designer {
+    --md-primary: #0b57d0;
+    --md-on-primary: #fff;
+    --md-primary-container: #d3e3fd;
+    --md-on-primary-container: #0842a0;
+    --md-surface: #fff;
+    --md-surface-container: #f0f4f9;
+    --md-on-surface: #1f1f1f;
+    --md-on-surface-variant: #444746;
+    --md-outline: #c4c7c5;
+
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / 270px minmax(0, 1fr) 290px;
+    height: 100%;
+    color: var(--md-on-surface);
+    background: var(--md-surface);
+    font-size: 14px;
+}
+
+/* Trang thiết kế dùng hết màn hình, bỏ lề của AdminLayout. */
+body:has(.designer) { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+main:has(.designer) { flex: 1; min-height: 0; max-width: none; padding: 0 !important; }
+
+.designer-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--md-outline); }
+.designer-title { font-size: 16px; font-weight: 600; margin: 0 8px 0 0; }
+.designer-status { margin-left: auto; margin-right: 8px; color: var(--md-on-surface-variant); }
+.designer-status[data-kind="error"] { color: #b3261e; font-weight: 600; }
+.designer-group { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--md-surface-container); }
+
+.designer button { font: inherit; }
+.designer-tool, .designer-button, .designer-tabs button { border: 0; border-radius: 999px; background: none; color: var(--md-on-surface-variant); padding: 6px 12px; cursor: pointer; }
+.designer-tool:hover, .designer-tabs button:hover { background: #dfe5ec; }
+.designer-tool.is-on { background: var(--md-primary-container); color: var(--md-on-primary-container); font-weight: 600; }
+.designer-button { border: 1px solid var(--md-outline); color: var(--md-primary); font-weight: 600; padding: 7px 16px; }
+.designer-button:hover { background: var(--md-surface-container); }
+.designer-button-main { background: var(--md-primary); border-color: var(--md-primary); color: var(--md-on-primary); }
+.designer-button-main:hover { background: #0842a0; }
+.designer-button:disabled { opacity: .5; cursor: default; }
+.designer :is(button, input, textarea, select):focus-visible { outline: 2px solid var(--md-primary); outline-offset: 2px; }
+
+.designer-side { display: flex; flex-direction: column; min-height: 0; background: var(--md-surface); }
+.designer-side:first-of-type { border-right: 1px solid var(--md-outline); }
+.designer-side:last-of-type { border-left: 1px solid var(--md-outline); }
+.designer-tabs { display: flex; border-bottom: 1px solid var(--md-outline); }
+.designer-tabs button { flex: 1; border-radius: 0; padding: 11px 4px; font-size: 13px; font-weight: 600; white-space: nowrap; border-bottom: 3px solid transparent; }
+.designer-tabs button.is-on { color: var(--md-primary); border-bottom-color: var(--md-primary); }
+.designer-panel { flex: 1; min-height: 0; overflow-y: auto; }
+/* GrapesJS để trống tab Thiết lập khi chưa chọn gì hoặc thành phần không có mục nào. */
+#designer-traits:not(:has(.gjs-trt-trait))::before { content: 'Bấm vào một thành phần trong trang để chỉnh. Bấm đúp vào chữ để sửa nội dung.'; display: block; padding: 16px; color: var(--md-on-surface-variant); }
+.designer-canvas { min-width: 0; min-height: 0; }
+
+.designer-form { padding: 16px; }
+.designer-form:not([hidden]) { display: flex; flex-direction: column; gap: 14px; }
+.designer-form label { display: grid; gap: 4px; font-weight: 600; }
+.designer-form :is(input, textarea) { font: inherit; font-weight: 400; padding: 8px 10px; border: 1px solid var(--md-outline); border-radius: 8px; }
+
+.designer-dialog { border: 0; border-radius: 28px; padding: 24px; width: min(92%, 560px); color: var(--md-on-surface); box-shadow: 0 8px 30px #0004; }
+.designer-dialog::backdrop { background: #0006; }
+.designer-dialog h2 { font-size: 22px; }
+.designer-dialog ul { list-style: none; padding: 0; margin: 0 0 16px; max-height: 50vh; overflow-y: auto; }
+.designer-dialog li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--md-outline); }
+.designer-dialog form { text-align: right; }
+
+/* ---- Đổi giao diện tối mặc định của GrapesJS sang nền sáng ---- */
+.designer, body > .gjs-mdl-container {
+    --gjs-primary-color: #fff;
+    --gjs-secondary-color: #1f1f1f;
+    --gjs-tertiary-color: #0b57d0;
+    --gjs-quaternary-color: #0b57d0;
+    --gjs-main-color: #fff;
+    --gjs-main-dark-color: #f0f4f9;
+    --gjs-font-size: 13px;
+    --gjs-font-color: #1f1f1f;
+    --gjs-font-color-active: #0b57d0;
+    --gjs-main-light-color: #e3e8ee;
+    --gjs-secondary-light-color: #444746;
+    --gjs-soft-light-color: #0000000d;
+    --gjs-color-blue: #0b57d0;
+    --gjs-color-highlight: #0b57d0;
+    --gjs-arrow-color: #444746;
+}
+.designer :is(.gjs-editor, .gjs-block, .gjs-block-label, .gjs-one-bg, .gjs-layers, .gjs-field, .gjs-trt-traits) { font-family: inherit; }
+.designer .gjs-editor { background: var(--md-surface-container); }
+.designer .gjs-cv-canvas { width: 100%; height: 100%; top: 0; }
+.designer .gjs-field { background: var(--md-surface); border: 1px solid var(--md-outline); border-radius: 8px; }
+.designer .gjs-block { box-shadow: none; border: 1px solid var(--md-outline); border-radius: 12px; min-height: 84px; font-size: 12px; }
+.designer .gjs-block:hover { background: var(--md-surface-container); box-shadow: none; }
+.designer .gjs-block__media { color: var(--md-primary); }
+.designer .gjs-block__media svg { width: 26px; height: 26px; max-width: none; }
+.designer .designer-block-svg svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.designer .gjs-block-category .gjs-title, .designer .gjs-sm-sector-title, .designer .gjs-layer-title { font-weight: 600; background: var(--md-surface); }
+.designer :is(.gjs-label, .gjs-sm-label, .gjs-label-wrp) { font-weight: 500; color: var(--md-on-surface-variant); }
+.designer .gjs-radio-item { font-weight: 500; }
+/* GrapesJS ghi cứng chữ trắng cho các ô nằm trong nhóm như Padding, Margin, Viền. */
+.designer :is(.gjs-sm-field, .gjs-clm-field, .gjs-clm-select) :is(input, select) { color: inherit; }
+.designer .gjs-trt-trait { flex-direction: column; align-items: stretch; gap: 4px; }
+.designer .gjs-trt-trait .gjs-label-wrp { width: auto; min-width: 0; }
+.designer .gjs-trt-trait :is(.gjs-field, .gjs-field-wrp) { width: 100%; max-width: 100%; }
+
+/* Ảnh đã tải lên có thể đang được trang chủ dùng, nên không cho xóa ở đây. */
+.gjs-am-asset .gjs-am-close { display: none; }
+.gjs-mdl-dialog { border-radius: 20px; }
+.gjs-am-preview-cont { background: #f0f4f9; }
+
+.designer-icons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-height: 260px; overflow-y: auto; }
+.designer-icons button { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid transparent; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+.designer-icons button:hover { background: var(--md-surface-container); }
+.designer-icons button.is-on { background: var(--md-primary-container); border-color: var(--md-primary); }
+.designer-icons svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
