@@ -1,0 +1,153 @@
+﻿@page "/admin"
+@using Microsoft.EntityFrameworkCore
+@using WEBDATAVN.Data
+@inject AppDbContext Db
+@inject EndpointDataSource Endpoints
+@inject NavigationManager Navigation
+
+<PageTitle>Danh sách trang</PageTitle>
+
+<h1 class="h3 mb-3">Danh sách trang</h1>
+
+<form method="post" @formname="create" @onsubmit="CreateAsync" class="card card-body mb-4">
+    <AntiforgeryToken />
+    <h2 class="h5">Thêm trang mới</h2>
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label" for="new-title">Tên trang</label>
+            <input class="form-control" id="new-title" name="NewTitle" value="@NewTitle" required
+                   maxlength="@SitePage.MaxTitleLength" placeholder="Giới thiệu" />
+        </div>
+        <div class="col-md-5">
+            <label class="form-label" for="new-slug">Đường dẫn (để trống sẽ tự tạo theo tên)</label>
+            <div class="input-group">
+                <span class="input-group-text">/</span>
+                <input class="form-control" id="new-slug" name="NewSlug" value="@NewSlug"
+                       maxlength="@SitePage.MaxSlugLength" placeholder="gioi-thieu" />
+            </div>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Thêm trang</button>
+        </div>
+    </div>
+    @if (createError is not null)
+    {
+        <div class="text-danger mt-2" role="alert">@createError</div>
+    }
+</form>
+
+@* Trang thiết kế cần được tải mới hoàn toàn để chạy phần kéo thả. *@
+<form method="post" @formname="delete" @onsubmit="DeleteAsync" data-enhance-nav="false">
+    <AntiforgeryToken />
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @foreach (var item in items)
+        {
+            <div class="col">
+                <article class="card h-100">
+                    <a class="page-thumb" href="@DesignUrl(item.Id)" aria-label="Thiết kế @item.Title">
+                        @if (item.HasPreview)
+                        {
+                            @* sandbox chặn mọi mã chạy trong ảnh thu nhỏ, nên danh sách nhiều trang vẫn nhẹ. *@
+                            <iframe src="@PreviewUrl(item.Id)" sandbox="allow-same-origin" loading="lazy" tabindex="-1" title="Hình xem trước"></iframe>
+                        }
+                        else
+                        {
+                            <span class="px-4 text-center">Chưa có hình xem trước. Mở Thiết kế và bấm Lưu nháp để tạo.</span>
+                        }
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <h2 class="h6 text-break mb-1">@item.Title</h2>
+                        <div class="text-secondary text-break">@(item.Slug == SitePage.HomeSlug ? "Trang chủ" : PublicPath(item.Slug))</div>
+                        <div class="my-2">
+                            <span class="badge @StatusOf(item).Css">@StatusOf(item).Text</span>
+                        </div>
+                        @if (item.IsSaved)
+                        {
+                            <small class="text-secondary mb-3">Lưu lần cuối @item.UpdatedAt.Add(VietnamOffset).ToString("dd/MM/yyyy HH:mm")</small>
+                        }
+                        <div class="d-flex flex-wrap gap-2 mt-auto">
+                            <a class="btn btn-sm btn-primary" href="@DesignUrl(item.Id)">Thiết kế</a>
+                            @if (item.HasPreview)
+                            {
+                                <a class="btn btn-sm btn-outline-primary" href="@PreviewUrl(item.Id)" target="_blank">Xem trước</a>
+                            }
+                            @if (item.PublishedAt is not null)
+                            {
+                                <a class="btn btn-sm btn-outline-primary" href="@PublicPath(item.Slug)" target="_blank">Mở trang</a>
+                            }
+                            @if (item.Slug != SitePage.HomeSlug)
+                            {
+                                <button type="submit" name="DeleteId" value="@item.Id" class="btn btn-sm btn-outline-danger ms-auto"
+                                        aria-label="Xóa @item.Title"
+                                        onclick="return confirm('Xóa hẳn trang này cùng mọi bản đã xuất bản? Khách sẽ không mở được trang nữa. Không lấy lại được.')">Xóa</button>
+                            }
+                        </div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</form>
+
+@code {
+    private static readonly TimeSpan VietnamOffset = TimeSpan.FromHours(7);
+
+    private List<PageItem> items = [];
+    private string? createError;
+
+    [SupplyParameterFromForm(FormName = "create")] private string? NewTitle { get; set; }
+    [SupplyParameterFromForm(FormName = "create")] private string? NewSlug { get; set; }
+    [SupplyParameterFromForm(FormName = "delete")] private int DeleteId { get; set; }
+
+    protected override async Task OnInitializedAsync() =>
+        items = await Db.SitePages
+            .OrderByDescending(p => p.Slug == SitePage.HomeSlug)
+            .ThenBy(p => p.Id)
+            .Select(p => new PageItem(p.Id, p.Slug, p.Title, p.UpdatedAt, p.Revision > 0, p.Html != "",
+                p.Versions.Max(v => (DateTime?)v.PublishedAt)))
+            .ToListAsync();
+
+    private async Task CreateAsync()
+    {
+        var title = NewTitle?.Trim() ?? "";
+        var slug = SiteSlug.Clean(NewSlug);
+        if (slug == "")
+        {
+            slug = SiteSlug.FromTitle(title);
+        }
+
+        createError = title is "" or { Length: > SitePage.MaxTitleLength }
+            ? $"Hãy nhập tên trang, tối đa {SitePage.MaxTitleLength} ký tự."
+            : await SiteSlug.FindErrorAsync(slug, 0, Db, Endpoints);
+        if (createError is not null)
+        {
+            return;
+        }
+
+        var page = new SitePage { Slug = slug, Title = title, UpdatedAt = DateTime.UtcNow };
+        Db.SitePages.Add(page);
+        await Db.SaveChangesAsync();
+        Navigation.NavigateTo(DesignUrl(page.Id));
+    }
+
+    private async Task DeleteAsync()
+    {
+        // Các bản đã xuất bản của trang bị xóa theo. Trang chủ không xóa được.
+        await Db.SitePages.Where(p => p.Id == DeleteId && p.Slug != SitePage.HomeSlug).ExecuteDeleteAsync();
+        Navigation.NavigateTo("admin");
+    }
+
+    private static (string Text, string Css) StatusOf(PageItem item) => item switch
+    {
+        { IsSaved: false } => ("Chưa thiết kế", "text-bg-secondary"),
+        { PublishedAt: null } => ("Bản nháp, chưa xuất bản", "text-bg-secondary"),
+        _ when item.PublishedAt == item.UpdatedAt => ("Đã xuất bản", "text-bg-success"),
+        _ => ("Có thay đổi chưa xuất bản", "text-bg-warning")
+    };
+
+    private static string DesignUrl(int id) => $"admin/pagedesign?Id={id}";
+    private static string PreviewUrl(int id) => $"admin/pagepreview?Id={id}";
+    private static string PublicPath(string slug) => slug == SitePage.HomeSlug ? "/" : $"/{slug}";
+
+    private record PageItem(int Id, string Slug, string Title, DateTime UpdatedAt, bool IsSaved, bool HasPreview, DateTime? PublishedAt);
+}

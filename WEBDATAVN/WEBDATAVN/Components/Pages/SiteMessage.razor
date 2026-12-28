@@ -1,0 +1,13 @@
+﻿@* Thông báo ngắn trên nền của trang công khai, khi chưa có thiết kế để hiển thị. *@
+<PageTitle>Data Việt</PageTitle>
+<div class="dv-site">
+    <div class="dv-wrap dv-section">
+        <h1>@Title</h1>
+        <p class="dv-text">@Text</p>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public required string Title { get; set; }
+    [Parameter, EditorRequired] public required string Text { get; set; }
+}

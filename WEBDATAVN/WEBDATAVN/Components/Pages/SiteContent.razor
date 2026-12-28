@@ -1,0 +1,14 @@
+﻿@* Nội dung một trang đã thiết kế. Trang công khai và trang xem trước dùng chung. *@
+<PageTitle>@Title</PageTitle>
+<HeadContent>
+    <meta name="description" content="@Description" />
+    <style>@((MarkupString)Css.Replace("</", "<\\/"))</style>
+</HeadContent>
+@((MarkupString)Html)
+
+@code {
+    [Parameter, EditorRequired] public required string Title { get; set; }
+    [Parameter, EditorRequired] public required string Description { get; set; }
+    [Parameter, EditorRequired] public required string Html { get; set; }
+    [Parameter, EditorRequired] public required string Css { get; set; }
+}

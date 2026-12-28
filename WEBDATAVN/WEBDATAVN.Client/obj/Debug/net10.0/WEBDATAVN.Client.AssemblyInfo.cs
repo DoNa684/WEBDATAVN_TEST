@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WEBDATAVN.Client")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d63e5b4c3b0499cc2676226d0d9577596ce6ad16")]
 [assembly: System.Reflection.AssemblyProductAttribute("WEBDATAVN.Client")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WEBDATAVN.Client")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

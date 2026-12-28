@@ -1,0 +1,29 @@
+﻿@page "/admin/pagepreview"
+@layout SiteLayout
+@using Microsoft.EntityFrameworkCore
+@using WEBDATAVN.Components.Pages
+@using WEBDATAVN.Data
+@inject AppDbContext Db
+
+@if (sitePage is null)
+{
+    <SiteMessage Title="Không tìm thấy trang" Text="Trang này không có hoặc đã bị xóa." />
+}
+else if (sitePage.Html == "")
+{
+    <SiteMessage Title="Chưa có bản xem trước" Text="Hãy mở phần Thiết kế của trang này và bấm Lưu nháp một lần." />
+}
+else
+{
+    <SiteContent Title="@sitePage.Title" Description="@sitePage.Description" Html="@sitePage.Html" Css="@sitePage.Css" />
+}
+
+@code {
+    private SitePage? sitePage;
+
+    [SupplyParameterFromQuery] private int Id { get; set; }
+
+    // Hiển thị bản nháp đã lưu, kể cả phần chưa xuất bản.
+    protected override async Task OnInitializedAsync() =>
+        sitePage = await Db.SitePages.AsNoTracking().FirstOrDefaultAsync(p => p.Id == Id);
+}

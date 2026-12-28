@@ -1,39 +1,43 @@
 ﻿@page "/"
+@page "/{Slug}"
 @layout SiteLayout
 @using Microsoft.EntityFrameworkCore
 @using WEBDATAVN.Data
 @inject AppDbContext Db
 
-@if (published is null)
+@if (published is not null)
 {
-    <PageTitle>Data Việt</PageTitle>
-    <div class="dv-site">
-        <div class="dv-wrap dv-section">
-            <h1>Trang web đang được xây dựng</h1>
-            <p class="dv-text">Vui lòng quay lại sau.</p>
-        </div>
-    </div>
+    <SiteContent Title="@published.Title" Description="@published.Description" Html="@published.Html" Css="@published.Css" />
 }
-else
+else if (Slug is null)
 {
-    <PageTitle>@published.Title</PageTitle>
-    <HeadContent>
-        <meta name="description" content="@published.Description" />
-        <style>@((MarkupString)published.Css.Replace("</", "<\\/"))</style>
-    </HeadContent>
-    @((MarkupString)published.Html)
+    <SiteMessage Title="Trang web đang được xây dựng" Text="Vui lòng quay lại sau." />
 }
 
 @code {
     private PublishedPage? published;
 
+    /// <summary>Đường dẫn trang con tạo trong /admin. Trống là trang chủ.</summary>
+    [Parameter] public string? Slug { get; set; }
+
+    [CascadingParameter] private HttpContext HttpContext { get; set; } = default!;
+
     // Hiển thị bản xuất bản mới nhất. Bản nháp trong /admin không ảnh hưởng tới trang này.
-    protected override async Task OnInitializedAsync() =>
+    protected override async Task OnInitializedAsync()
+    {
+        var slug = Slug?.ToLowerInvariant() ?? SitePage.HomeSlug;
         published = await Db.SitePageVersions
-            .Where(v => v.Page.Slug == SitePage.HomeSlug)
+            .Where(v => v.Page.Slug == slug)
             .OrderByDescending(v => v.Id)
             .Select(v => new PublishedPage(v.Title, v.Description, v.Html, v.Css))
             .FirstOrDefaultAsync();
+
+        if (published is null && Slug is not null)
+        {
+            // Máy chủ sẽ hiển thị trang /not-found kèm đúng CSS của trang đó.
+            HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+        }
+    }
 
     private record PublishedPage(string Title, string Description, string Html, string Css);
 }

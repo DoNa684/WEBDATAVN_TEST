@@ -1,0 +1,23 @@
+/* Hình xem trước: trang thật ở khổ máy tính, thu nhỏ còn một phần tư. */
+.page-thumb[b-uhs3a9u59u] {
+    display: grid;
+    place-items: center;
+    height: 200px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-secondary-color);
+    text-decoration: none;
+}
+
+.page-thumb iframe[b-uhs3a9u59u] {
+    place-self: start;
+    width: 400%;
+    height: 800px;
+    border: 0;
+    transform: scale(.25);
+    transform-origin: 0 0;
+    /* Bấm vào hình sẽ mở trang thiết kế, không bấm vào nội dung bên trong. */
+    pointer-events: none;
+}

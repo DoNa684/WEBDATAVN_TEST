@@ -1,14 +1,17 @@
-// Trang thiết kế /admin: dựng GrapesJS, lưu nháp, xuất bản và mở lại bản cũ qua /api/admin.
+// Trang thiết kế /admin/pagedesign: dựng GrapesJS, lưu nháp, xuất bản và mở lại bản cũ qua /api/admin.
 
 import vi from '../lib/grapesjs/vi.js';
 import { registerComponents } from './components.js';
-import { blocks, homeTemplate } from './blocks.js';
+import { createBlocks, homeTemplate, subPageTemplate } from './blocks.js';
 
 const $ = id => document.getElementById(id);
 const root = $('designer');
 const antiforgeryToken = root.querySelector('input[name="__RequestVerificationToken"]').value;
 const titleInput = $('designer-page-title');
 const descriptionInput = $('designer-page-description');
+const slugInput = $('designer-page-slug'); // Trang chủ không có ô này vì luôn ở địa chỉ gốc.
+const isHome = !slugInput;
+const pageApi = `/pages/${root.dataset.pageId}`;
 
 // Dùng đường dẫn tuyệt đối vì khung thiết kế và cửa sổ xem thử là những tài liệu riêng.
 const siteCss = new URL(root.dataset.siteCss, document.baseURI).href;
@@ -23,6 +26,7 @@ let busy = false;
 
 const messages = {
     401: 'Phiên đăng nhập đã hết. Hãy đăng nhập lại ở tab khác rồi bấm lưu lần nữa.',
+    404: 'Không tìm thấy trang này, có thể trang đã bị xóa.',
     409: 'Trang đã được lưu từ cửa sổ khác. Hãy tải lại trang để lấy bản mới, thay đổi ở cửa sổ này sẽ mất.'
 };
 
@@ -33,7 +37,8 @@ async function api(path, method = 'GET', body) {
         body: body && JSON.stringify(body)
     });
     if (!response.ok) {
-        throw new Error(messages[response.status] ?? `Máy chủ báo lỗi ${response.status}. Hãy thử lại.`);
+        const detail = response.status === 400 && (await response.json().catch(() => null))?.detail;
+        throw new Error(detail || messages[response.status] || `Máy chủ báo lỗi ${response.status}. Hãy thử lại.`);
     }
     return response.json();
 }
@@ -97,7 +102,7 @@ const editor = window.grapesjs.init({
             { id: 'mobilePortrait', name: 'Điện thoại', width: '375px', widthMedia: '560px' }
         ]
     },
-    blockManager: { appendTo: '#designer-blocks', blocks },
+    blockManager: { appendTo: '#designer-blocks', blocks: createBlocks(isHome) },
     layerManager: { appendTo: '#designer-layers' },
     traitManager: { appendTo: '#designer-traits' },
     styleManager: {
@@ -175,16 +180,30 @@ editor.on('asset:upload:error', error => {
 
 // Trang mới bắt đầu bằng trang mẫu.
 function loadTemplate() {
-    editor.setComponents(homeTemplate.html());
+    if (isHome) {
+        editor.setComponents(homeTemplate.html());
+        setPageInfo(homeTemplate);
+    } else {
+        const title = document.createElement('i');
+        title.textContent = titleInput.value;
+        editor.setComponents(subPageTemplate.html(title.innerHTML));
+    }
     editor.setStyle('');
-    titleInput.value = homeTemplate.title;
-    descriptionInput.value = homeTemplate.description;
 }
 
-function loadDesign({ design, title, description }) {
-    editor.loadProjectData(design);
+function loadDesign(page) {
+    editor.loadProjectData(page.design);
+    setPageInfo(page);
+}
+
+function setPageInfo({ title, description }) {
     titleInput.value = title;
     descriptionInput.value = description;
+    showTitle();
+}
+
+function showTitle() {
+    $('designer-title').textContent = $('designer-title').title = titleInput.value;
 }
 
 function render() {
@@ -197,16 +216,17 @@ function render() {
 
 // ---- Lưu và xuất bản ----
 
-async function send(path, method, extra) {
+async function send(path, method) {
     // Bỏ cờ trước khi gửi, để thay đổi trong lúc đang gửi vẫn được tính là chưa lưu.
     dirty = false;
     try {
         ({ revision } = await api(path, method, {
             design: editor.getProjectData(),
             revision,
+            slug: slugInput?.value,
             title: titleInput.value,
             description: descriptionInput.value,
-            ...extra
+            ...render()
         }));
     } catch (error) {
         dirty = true;
@@ -217,16 +237,17 @@ async function send(path, method, extra) {
 const now = () => new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 
 const save = () => ready && run('Đang lưu…', async () => {
-    await send('/home', 'PUT');
+    await send(pageApi, 'PUT');
     return dirty ? 'Có thay đổi chưa lưu' : `Đã lưu nháp lúc ${now()}`;
 });
 
 const publish = () => {
-    if (!confirm('Đưa thiết kế này lên trang chủ? Khách truy cập sẽ thấy ngay.')) {
+    const address = isHome ? 'trang chủ' : `địa chỉ /${slugInput.value}`;
+    if (!confirm(`Đưa thiết kế này lên ${address}? Khách truy cập sẽ thấy ngay.`)) {
         return;
     }
     run('Đang xuất bản…', async () => {
-        await send('/home/publish', 'POST', render());
+        await send(`${pageApi}/publish`, 'POST');
         return dirty ? 'Có thay đổi chưa lưu' : `Đã xuất bản lúc ${now()}`;
     });
 };
@@ -245,7 +266,7 @@ function preview() {
 
 async function showVersions() {
     await run('Đang tải danh sách…', async () => {
-        const versions = await api('/home/versions');
+        const versions = await api(`${pageApi}/versions`);
         const list = $('designer-version-list');
         list.replaceChildren(...versions.map(version => {
             const item = document.createElement('li');
@@ -273,7 +294,7 @@ async function reopen(id) {
     }
     $('designer-versions').close();
     await run('Đang mở…', async () => {
-        loadDesign(await api(`/home/versions/${id}`));
+        loadDesign(await api(`${pageApi}/versions/${id}`));
         dirty = true;
         return 'Đã mở bản cũ, chưa lưu';
     });
@@ -294,7 +315,11 @@ $('designer-template').addEventListener('click', () => {
         loadTemplate();
     }
 });
-titleInput.addEventListener('input', () => setDirty(true));
+titleInput.addEventListener('input', () => {
+    setDirty(true);
+    showTitle();
+});
+slugInput?.addEventListener('input', () => setDirty(true));
 descriptionInput.addEventListener('input', () => setDirty(true));
 
 const press = (buttons, active) => buttons.forEach(button => {
@@ -342,12 +367,13 @@ window.addEventListener('beforeunload', event => dirty && event.preventDefault()
 // ---- Mở trang ----
 
 editor.onReady(() => run('Đang tải…', async () => {
-    const [page, images] = await Promise.all([api('/home'), api('/images')]);
+    const [page, images] = await Promise.all([api(pageApi), api('/images')]);
     editor.AssetManager.add(images);
     revision = page.revision;
     if (page.design) {
         loadDesign(page);
     } else {
+        setPageInfo(page);
         loadTemplate();
     }
     editor.UndoManager.clear();

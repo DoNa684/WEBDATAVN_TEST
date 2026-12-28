@@ -51,6 +51,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBZG1pblxEZXNpZ25lci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/Project/Dataviet/WEBDATAVN/WEBDATAVN/WEBDATAVN/Components/Admin/PagePreview.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBZG1pblxQYWdlUHJldmlldy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/Project/Dataviet/WEBDATAVN/WEBDATAVN/WEBDATAVN/Components/Admin/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBZG1pblxfSW1wb3J0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
@@ -79,6 +83,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xOb3RGb3VuZC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/Project/Dataviet/WEBDATAVN/WEBDATAVN/WEBDATAVN/Components/Pages/SiteContent.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTaXRlQ29udGVudC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Project/Dataviet/WEBDATAVN/WEBDATAVN/WEBDATAVN/Components/Pages/SiteMessage.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xTaXRlTWVzc2FnZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/Project/Dataviet/WEBDATAVN/WEBDATAVN/WEBDATAVN/Components/Pages/Weather.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xXZWF0aGVyLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
@@ -90,6 +102,10 @@ build_metadata.AdditionalFiles.CssScope =
 [D:/Project/Dataviet/WEBDATAVN/WEBDATAVN/WEBDATAVN/Components/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xfSW1wb3J0cy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Project/Dataviet/WEBDATAVN/WEBDATAVN/WEBDATAVN/Components/Admin/PageList.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBZG1pblxQYWdlTGlzdC5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-uhs3a9u59u
 
 [D:/Project/Dataviet/WEBDATAVN/WEBDATAVN/WEBDATAVN/Components/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTWFpbkxheW91dC5yYXpvcg==

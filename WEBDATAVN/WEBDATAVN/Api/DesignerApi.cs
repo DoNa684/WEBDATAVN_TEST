@@ -7,7 +7,7 @@ using WEBDATAVN.Data;
 
 namespace WEBDATAVN.Api;
 
-/// <summary>Nơi trang thiết kế /admin đọc và lưu dữ liệu, và nơi trang công khai lấy ảnh.</summary>
+/// <summary>Nơi trang thiết kế /admin/pagedesign đọc và lưu dữ liệu, và nơi trang công khai lấy ảnh.</summary>
 public static class DesignerApi
 {
     private const int MaxImageBytes = 5 * 1024 * 1024;
@@ -21,76 +21,80 @@ public static class DesignerApi
             .WithMetadata(new SkipStatusCodePagesAttribute())
             .AddEndpointFilter(ValidateAntiforgeryAsync);
 
-        admin.MapGet("/home", GetHomeAsync);
-        admin.MapPut("/home", SaveDraftAsync);
-        admin.MapPost("/home/publish", PublishAsync);
-        admin.MapGet("/home/versions", GetVersionsAsync);
-        admin.MapGet("/home/versions/{id:int}", GetVersionAsync);
+        var page = admin.MapGroup("/pages/{pageId:int}");
+        page.MapGet("", GetPageAsync);
+        page.MapPut("", SaveDraftAsync);
+        page.MapPost("/publish", PublishAsync);
+        page.MapGet("/versions", GetVersionsAsync);
+        page.MapGet("/versions/{id:int}", GetVersionAsync);
+
         admin.MapGet("/images", GetImagesAsync);
         admin.MapPost("/images", UploadImagesAsync);
 
         app.MapGet("/media/{id:guid}", GetImageFileAsync);
     }
 
-    private static async Task<IResult> GetHomeAsync(AppDbContext db)
+    private static async Task<IResult> GetPageAsync(int pageId, AppDbContext db)
     {
-        var page = await db.SitePages.AsNoTracking().FirstOrDefaultAsync(p => p.Slug == SitePage.HomeSlug);
+        var page = await db.SitePages.AsNoTracking().FirstOrDefaultAsync(p => p.Id == pageId);
         return page is null
-            ? TypedResults.Ok(new PageResponse(null, 0, "", ""))
-            : TypedResults.Ok(new PageResponse(ParseJson(page.Design), page.Revision, page.Title, page.Description));
+            ? TypedResults.NotFound()
+            : TypedResults.Ok(new PageResponse(
+                page.Revision == 0 ? null : ParseJson(page.Design), page.Revision, page.Title, page.Description));
     }
 
-    private static async Task<IResult> SaveDraftAsync(DraftRequest request, AppDbContext db)
-    {
-        var page = await ApplyDraftAsync(request, db);
-        return await SaveAsync(page, db);
-    }
+    private static Task<IResult> SaveDraftAsync(int pageId, DraftRequest request, AppDbContext db, EndpointDataSource endpoints) =>
+        SaveAsync(pageId, request, db, endpoints);
 
-    private static async Task<IResult> PublishAsync(PublishRequest request, AppDbContext db, ClaimsPrincipal user)
-    {
-        var page = await ApplyDraftAsync(request, db);
-        page?.Versions.Add(new SitePageVersion
+    private static Task<IResult> PublishAsync(
+        int pageId, DraftRequest request, AppDbContext db, EndpointDataSource endpoints, ClaimsPrincipal user) =>
+        SaveAsync(pageId, request, db, endpoints, page => page.Versions.Add(new SitePageVersion
         {
             Title = page.Title,
             Description = page.Description,
             Design = page.Design,
-            Html = request.Html,
-            Css = request.Css,
+            Html = page.Html,
+            Css = page.Css,
+            // Trùng giờ lưu nháp, nhờ vậy danh sách trang biết còn thay đổi chưa xuất bản hay không.
             PublishedAt = page.UpdatedAt,
             PublishedBy = user.Identity?.Name
-        });
-        return await SaveAsync(page, db);
-    }
+        }));
 
-    /// <summary>Chép nội dung nháp vào trang chủ. Trả về null khi trang đã được lưu từ cửa sổ khác.</summary>
-    private static async Task<SitePage?> ApplyDraftAsync(DraftRequest request, AppDbContext db)
+    private static async Task<IResult> SaveAsync(
+        int pageId, DraftRequest request, AppDbContext db, EndpointDataSource endpoints, Action<SitePage>? beforeSave = null)
     {
-        var page = await db.SitePages.FirstOrDefaultAsync(p => p.Slug == SitePage.HomeSlug);
+        var page = await db.SitePages.FirstOrDefaultAsync(p => p.Id == pageId);
         if (page is null)
         {
-            page = new SitePage { Slug = SitePage.HomeSlug };
-            db.SitePages.Add(page);
+            return TypedResults.NotFound();
         }
 
+        // Trang đã được lưu từ cửa sổ khác.
         if (page.Revision != request.Revision)
         {
-            return null;
+            return TypedResults.Conflict();
+        }
+
+        // Trang chủ luôn ở địa chỉ gốc nên không đổi đường dẫn.
+        if (!page.IsHome)
+        {
+            var slug = SiteSlug.Clean(request.Slug);
+            if (await SiteSlug.FindErrorAsync(slug, pageId, db, endpoints) is { } error)
+            {
+                return TypedResults.Problem(error, statusCode: StatusCodes.Status400BadRequest);
+            }
+
+            page.Slug = slug;
         }
 
         page.Title = request.Title.Trim();
         page.Description = request.Description.Trim();
         page.Design = request.Design.GetRawText();
+        page.Html = request.Html;
+        page.Css = request.Css;
         page.Revision++;
         page.UpdatedAt = DateTime.UtcNow;
-        return page;
-    }
-
-    private static async Task<IResult> SaveAsync(SitePage? page, AppDbContext db)
-    {
-        if (page is null)
-        {
-            return TypedResults.Conflict();
-        }
+        beforeSave?.Invoke(page);
 
         try
         {
@@ -103,18 +107,18 @@ public static class DesignerApi
         }
     }
 
-    private static async Task<IResult> GetVersionsAsync(AppDbContext db) =>
+    private static async Task<IResult> GetVersionsAsync(int pageId, AppDbContext db) =>
         TypedResults.Ok(await db.SitePageVersions
-            .Where(v => v.Page.Slug == SitePage.HomeSlug)
+            .Where(v => v.PageId == pageId)
             .OrderByDescending(v => v.Id)
             .Take(50)
             .Select(v => new VersionResponse(v.Id, v.Title, v.PublishedAt, v.PublishedBy))
             .ToListAsync());
 
-    private static async Task<IResult> GetVersionAsync(int id, AppDbContext db)
+    private static async Task<IResult> GetVersionAsync(int pageId, int id, AppDbContext db)
     {
         var version = await db.SitePageVersions.AsNoTracking()
-            .FirstOrDefaultAsync(v => v.Id == id && v.Page.Slug == SitePage.HomeSlug);
+            .FirstOrDefaultAsync(v => v.Id == id && v.PageId == pageId);
         return version is null
             ? TypedResults.NotFound()
             : TypedResults.Ok(new VersionDesignResponse(ParseJson(version.Design), version.Title, version.Description));
@@ -199,10 +203,8 @@ public static class DesignerApi
 
     private static JsonElement ParseJson(string json) => JsonElement.Parse(json);
 
-    private record DraftRequest(JsonElement Design, int Revision, string Title, string Description);
-
-    private record PublishRequest(JsonElement Design, int Revision, string Title, string Description, string Html, string Css)
-        : DraftRequest(Design, Revision, Title, Description);
+    private record DraftRequest(
+        JsonElement Design, int Revision, string? Slug, string Title, string Description, string Html, string Css);
 
     private record PageResponse(JsonElement? Design, int Revision, string Title, string Description);
     private record SavedResponse(int Revision);

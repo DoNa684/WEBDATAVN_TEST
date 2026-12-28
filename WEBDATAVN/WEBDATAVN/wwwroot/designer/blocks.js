@@ -32,11 +32,12 @@ const popup = (id, content) =>
     `<dialog class="dv-popup" id="${id}"><button type="button" class="dv-popup-close" aria-label="Đóng">×</button><div class="dv-popup-in">${content}</div></dialog>`;
 const field = (title, control) => `<label class="dv-field"><span>${title}</span>${control}</label>`;
 
-const topbar = () => `<header class="dv-topbar"><nav class="dv-wrap dv-topbar-in">
+// "home" là "/" khi đặt ở trang con, để menu dẫn về đúng khu vực của trang chủ.
+const topbar = (home = '') => `<header class="dv-topbar"><nav class="dv-wrap dv-topbar-in">
     <a class="dv-logo" href="/"><img src="/images/logo-datavn.jpg" alt="DataVN – Kho báu Việt"></a>
     <div class="dv-links">
-        <a href="#giai-phap">Giải pháp</a><a href="#he-sinh-thai">Hệ sinh thái</a><a href="#khach-hang">Khách hàng</a>
-        <a href="https://dataviet.vn/chi-tiet-huong-dan">Kiến thức</a><a href="#ve-data-viet">Về Data Việt</a><a href="#ho-tro">Hỗ trợ</a>
+        <a href="${home}#giai-phap">Giải pháp</a><a href="${home}#he-sinh-thai">Hệ sinh thái</a><a href="${home}#khach-hang">Khách hàng</a>
+        <a href="https://dataviet.vn/chi-tiet-huong-dan">Kiến thức</a><a href="${home}#ve-data-viet">Về Data Việt</a><a href="${home}#ho-tro">Hỗ trợ</a>
     </div>
     ${consultButton()}
     <button type="button" class="dv-menu-btn" aria-label="Menu" aria-expanded="false">${icon('menu')}</button>
@@ -150,11 +151,21 @@ export const homeTemplate = {
     html: () => [topbar(), hero(), stats(), solutions(), ecosystem(), clients(), aboutAndHelp(), callToAction(), footer(), consultPopups(), demoPopups()].join('')
 };
 
+// Trang con mới có sẵn menu, chân trang và popup tư vấn, phần giữa để trống cho người dùng tự kéo thả.
+export const subPageTemplate = {
+    html: title => [
+        topbar('/'),
+        section('', stack(`<h1>${title}</h1>${text('Nhập nội dung giới thiệu tại đây.')}`), { nen: 'nhat' }),
+        section('', stack(text('Nhập nội dung tại đây.'))),
+        callToAction(), footer(), consultPopups()
+    ].join('')
+};
+
 const group = (category, items) => items.map(([id, name, media, content, extra = {}]) => ({
     id, category, label: name, media: iconSvg(media), content, attributes: { class: 'designer-block-svg' }, ...extra
 }));
 
-export const blocks = [
+export const createBlocks = isHome => [
     ...group('Cơ bản', [
         ['label', 'Label', 'tag', label('Nhãn mới')],
         ['heading', 'Tiêu đề', 'heading', '<h2>Tiêu đề mới</h2>'],
@@ -188,7 +199,7 @@ export const blocks = [
         ['mock', 'Khung minh họa', 'layout-dashboard', mock()]
     ]),
     ...group('Khu vực dựng sẵn', [
-        ['topbar', 'TopBar', 'panel-top', topbar()],
+        ['topbar', 'TopBar', 'panel-top', topbar(isHome ? '' : '/')],
         ['hero', 'Banner', 'gallery-vertical', hero()],
         ['stats', 'Dải số liệu', 'chart-column', stats()],
         ['solutions', 'Giải pháp', 'panels-top-left', solutions()],

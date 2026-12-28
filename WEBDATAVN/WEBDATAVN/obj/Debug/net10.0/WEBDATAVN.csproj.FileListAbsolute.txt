@@ -195,12 +195,8 @@ D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\scopedcss\sc
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\ufkl3xnujp-{0}-xgrutkub4b-xgrutkub4b.gz
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\hp7xyyp3o6-{0}-69gtqladhm-69gtqladhm.gz
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\7637dv7lq9-{0}-0syq2vmvi6-0syq2vmvi6.gz
-D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\z96oznxyti-{0}-kcu612951i-kcu612951i.gz
-D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\l7b6u4gb8f-{0}-kcu612951i-kcu612951i.gz
-D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\yzgryaydkl-{0}-p8ko5sftcd-p8ko5sftcd.gz
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\oo93b8f41p-{0}-ye2fdknjxg-ye2fdknjxg.gz
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\0ial7dd38d-{0}-raotrns1ku-raotrns1ku.gz
-D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\0emuf98t6i-{0}-nydlfsv4z8-nydlfsv4z8.gz
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\firq9yetqm-{0}-7vn66p221g-7vn66p221g.gz
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\u3260hmzt7-{0}-4n6ee8py54-4n6ee8py54.gz
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\qd8gvo2vqn-{0}-vfgj0rv5mf-vfgj0rv5mf.gz
@@ -209,4 +205,10 @@ D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\6
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\qvq6q58w3d-{0}-50kl462kj5-50kl462kj5.gz
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\ruxnvcu1xw-{0}-o961cotxbv-o961cotxbv.gz
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
-D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\kaanx833jt-{0}-yq0rlzqcne-yq0rlzqcne.gz
+D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\WEBDATAVN.sourcelink.json
+D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\scopedcss\Components\Admin\PageList.razor.rz.scp.css
+D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\yzgryaydkl-{0}-6u8k2uw34o-6u8k2uw34o.gz
+D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\kaanx833jt-{0}-zfe275od5h-zfe275od5h.gz
+D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\0emuf98t6i-{0}-6wg3uo2kt8-6wg3uo2kt8.gz
+D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\z96oznxyti-{0}-xyi3s1edmm-xyi3s1edmm.gz
+D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\obj\Debug\net10.0\compressed\l7b6u4gb8f-{0}-xyi3s1edmm-xyi3s1edmm.gz

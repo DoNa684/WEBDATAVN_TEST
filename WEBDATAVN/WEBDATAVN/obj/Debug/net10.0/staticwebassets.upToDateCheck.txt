@@ -2,6 +2,7 @@ wwwroot\app.css
 wwwroot\designer\blocks.js
 wwwroot\designer\canvas.css
 wwwroot\designer\components.js
+wwwroot\designer\designer.css
 wwwroot\designer\designer.js
 wwwroot\designer\icons.js
 wwwroot\favicon.png
@@ -58,14 +59,11 @@ wwwroot\lib\grapesjs\vi.js
 wwwroot\lib\lucide\LICENSE
 wwwroot\site.css
 wwwroot\site.js
-wwwroot\designer\designer.css
 C:\Users\KingSpec Official\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.16\build\..\_framework\blazor.web.js
 C:\Users\KingSpec Official\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.16\build\..\_framework\blazor.server.js
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\app.css
-D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\designer\blocks.js
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\designer\canvas.css
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\designer\components.js
-D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\designer\designer.js
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\designer\icons.js
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\images\bieu-do-minh-hoa.svg
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
@@ -119,4 +117,6 @@ D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\site.css
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\site.js
 C:\Users\KingSpec Official\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.16\_framework\blazor.web.js
 C:\Users\KingSpec Official\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.16\_framework\blazor.server.js
+D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\designer\blocks.js
 D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\designer\designer.css
+D:\Project\Dataviet\WEBDATAVN\WEBDATAVN\WEBDATAVN\wwwroot\designer\designer.js

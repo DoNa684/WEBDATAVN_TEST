@@ -16,9 +16,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : IdentityUser
 
         builder.Entity<SitePage>(page =>
         {
-            page.Property(p => p.Slug).HasMaxLength(200);
+            page.Property(p => p.Slug).HasMaxLength(SitePage.MaxSlugLength);
             page.HasIndex(p => p.Slug).IsUnique();
-            page.Property(p => p.Title).HasMaxLength(200);
+            page.Property(p => p.Title).HasMaxLength(SitePage.MaxTitleLength);
             page.Property(p => p.Description).HasMaxLength(500);
             // Dùng json thay vì jsonb, vì jsonb đổi thứ tự khóa mà thứ tự thuộc tính CSS có ý nghĩa.
             page.Property(p => p.Design).HasColumnType("json");

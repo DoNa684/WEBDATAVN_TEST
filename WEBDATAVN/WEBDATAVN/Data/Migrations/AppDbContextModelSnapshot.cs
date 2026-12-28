@@ -233,6 +233,10 @@ namespace WEBDATAVN.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Css")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(500)
@@ -241,6 +245,10 @@ namespace WEBDATAVN.Data.Migrations
                     b.Property<string>("Design")
                         .IsRequired()
                         .HasColumnType("json");
+
+                    b.Property<string>("Html")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<int>("Revision")
                         .IsConcurrencyToken()

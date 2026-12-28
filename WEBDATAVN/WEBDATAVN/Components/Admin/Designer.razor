@@ -1,17 +1,27 @@
-﻿@page "/admin"
+﻿@page "/admin/pagedesign"
+@using Microsoft.EntityFrameworkCore
+@using WEBDATAVN.Data
+@inject AppDbContext Db
+@inject NavigationManager Navigation
 
-<PageTitle>Thiết kế trang chủ</PageTitle>
+@if (sitePage is null)
+{
+    return;
+}
+
+<PageTitle>Thiết kế: @sitePage.Title</PageTitle>
 
 <HeadContent>
     <link rel="stylesheet" href="@Assets["lib/grapesjs/grapes.min.css"]" />
     <link rel="stylesheet" href="@Assets["designer/designer.css"]" />
 </HeadContent>
 
-<div class="designer" id="designer" data-site-css="@Assets["site.css"]" data-site-js="@Assets["site.js"]">
+<div class="designer" id="designer" data-page-id="@sitePage.Id"
+     data-site-css="@Assets["site.css"]" data-site-js="@Assets["site.js"]">
     <AntiforgeryToken />
 
     <div class="designer-bar">
-        <h1 class="designer-title">Thiết kế trang chủ</h1>
+        <h1 class="designer-title" id="designer-title" title="@sitePage.Title">@sitePage.Title</h1>
         <div class="designer-group" role="group" aria-label="Cỡ màn hình">
             <button type="button" class="designer-tool is-on" data-device="desktop" aria-pressed="true">Máy tính</button>
             <button type="button" class="designer-tool" data-device="tablet" aria-pressed="false">Máy tính bảng</button>
@@ -40,6 +50,13 @@
             <label>Tiêu đề trang
                 <input id="designer-page-title" maxlength="200" />
             </label>
+            @if (!sitePage.IsHome)
+            {
+                <label>Đường dẫn
+                    <input id="designer-page-slug" maxlength="@SitePage.MaxSlugLength" value="@sitePage.Slug" aria-describedby="designer-page-slug-hint" />
+                    <small id="designer-page-slug-hint">Đổi đường dẫn có hiệu lực ngay khi lưu. Liên kết tới địa chỉ cũ sẽ không mở được nữa.</small>
+                </label>
+            }
             <label>Mô tả ngắn (hiện trên Google)
                 <textarea id="designer-page-description" maxlength="500" rows="4"></textarea>
             </label>
@@ -61,7 +78,7 @@
 
     <dialog class="designer-dialog" id="designer-versions" aria-labelledby="designer-versions-title">
         <h2 id="designer-versions-title">Bản đã xuất bản</h2>
-        <p>Trang chủ đang hiển thị bản trên cùng. Chọn một bản để mở lại trong khung thiết kế, sau đó bấm Xuất bản nếu muốn dùng.</p>
+        <p>Khách đang xem bản trên cùng. Chọn một bản để mở lại trong khung thiết kế, sau đó bấm Xuất bản nếu muốn dùng.</p>
         <ul id="designer-version-list"></ul>
         <form method="dialog"><button class="designer-button">Đóng</button></form>
     </dialog>
@@ -69,3 +86,18 @@
 
 <script src="@Assets["lib/grapesjs/grapes.min.js"]"></script>
 <script type="module" src="@Assets["designer/designer.js"]"></script>
+
+@code {
+    private SitePage? sitePage;
+
+    [SupplyParameterFromQuery] private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        sitePage = await Db.SitePages.AsNoTracking().FirstOrDefaultAsync(p => p.Id == Id);
+        if (sitePage is null)
+        {
+            Navigation.NavigateTo("admin");
+        }
+    }
+}

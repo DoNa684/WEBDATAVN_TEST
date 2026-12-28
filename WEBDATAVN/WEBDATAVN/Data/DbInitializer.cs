@@ -11,7 +11,7 @@ public static class DbInitializer
 
     /// <summary>
     /// Chạy lúc khởi động: tạo database và bảng nếu chưa có,
-    /// và tạo tài khoản admin mặc định nếu chưa có tài khoản nào.
+    /// tạo tài khoản admin mặc định nếu chưa có tài khoản nào, và tạo trang chủ nếu chưa có.
     /// </summary>
     public static async Task InitializeAsync(WebApplication app)
     {
@@ -26,6 +26,7 @@ public static class DbInitializer
             }
 
             await CreateDefaultAdminAsync(scope.ServiceProvider, app.Logger);
+            await CreateHomePageAsync(db);
         }
         catch (Exception ex) when (IsConnectionError(ex) || IsConnectionError(ex.InnerException))
         {
@@ -52,6 +53,17 @@ public static class DbInitializer
         }
 
         logger.LogWarning("Đã tạo tài khoản {UserName} với mật khẩu mặc định. Hãy đăng nhập và đổi mật khẩu ngay.", DefaultUserName);
+    }
+
+    private static async Task CreateHomePageAsync(AppDbContext db)
+    {
+        if (await db.SitePages.AnyAsync(p => p.Slug == SitePage.HomeSlug))
+        {
+            return;
+        }
+
+        db.SitePages.Add(new SitePage { Slug = SitePage.HomeSlug, Title = "Trang chủ", UpdatedAt = DateTime.UtcNow });
+        await db.SaveChangesAsync();
     }
 
     // Không tới được máy chủ, hoặc máy chủ từ chối tài khoản/mật khẩu.
